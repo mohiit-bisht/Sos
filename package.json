@@ -9,13 +9,28 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "@vonage/server-sdk": "^3.25.1",
+    "bcryptjs": "^3.0.3",
+    "cookie": "^1.0.2",
+    "jose": "^6.1.1",
+    "jsonwebtoken": "^9.0.2",
     "next": "16.0.3",
+    "nodemailer": "^7.0.10",
+    "prisma": "^6.19.0",
+    "rate-limit": "^0.1.1",
     "react": "19.2.0",
-    "react-dom": "19.2.0"
+    "react-dom": "19.2.0",
+    "react-hot-toast": "^2.6.0",
+    "twilio": "^5.10.5",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20",
+    "@types/nodemailer": "^7.0.3",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

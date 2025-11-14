@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    String   @id @default(cuid())
+  fullName              String
+  email                 String   @unique
+  password              String
+  emergencyContact1     String
+  emergencyContact2     String
+  emergencyContact3     String
+  emergencyContact4     String
+  emergencyContact5     String
+  medicalConditions     String?
+  bloodGroup            String
+  lastSOSTrigger        DateTime?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  sosAlerts             SOSAlert[]
+
+  @@index([email])
+}
+
+model SOSAlert {
+  id                    String   @id @default(cuid())
+  userId                String
+  latitude              Float
+  longitude             Float
+  triggeredAt           DateTime @default(now())
+  messagesSent          Int      @default(0)
+  
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([triggeredAt])
+} 
